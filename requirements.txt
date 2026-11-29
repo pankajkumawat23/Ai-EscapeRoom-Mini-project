@@ -1,0 +1,5 @@
+gradio>=6.0,<7
+google-genai>=2.0,<4
+python-dotenv>=1.0
+# Needed only to open the notebook locally
+jupyterlab>=4.0
