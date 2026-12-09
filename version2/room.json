@@ -1,0 +1,104 @@
+{
+  "_comment": "Version 2 game data. SPOILERS: contains the codes and the solution. Read only by Python (game_engine.py). The codes are never sent to the LLM.",
+
+  "name": "The Blackwood Library",
+
+  "objects": {
+    "desk": {
+      "aliases": ["desk", "table"],
+      "description": "A heavy oak desk. A handwritten note lies on top and a small brass plaque is screwed into the wood. Below the desktop is a drawer.",
+      "reveals": ["note_text", "plaque_year"]
+    },
+    "note": {
+      "aliases": ["handwritten note", "note", "paper", "letter"],
+      "description": "A handwritten note.",
+      "reveals": ["note_text"],
+      "collectable": true
+    },
+    "plaque": {
+      "aliases": ["brass plaque", "plaque"],
+      "description": "A small brass plaque screwed into the desk. It cannot be removed.",
+      "reveals": ["plaque_year"]
+    },
+    "bookshelf": {
+      "aliases": ["bookshelf", "bookcase", "shelf", "shelves"],
+      "description": "A tall bookshelf. Four books stick out further than the others. From left to right they are red, green, blue and yellow."
+    },
+    "books": {
+      "aliases": ["four books", "books", "book", "red book", "green book", "blue book", "yellow book"],
+      "description": "Four coloured books sticking out of the shelf.",
+      "reveals": ["book_numbers"]
+    },
+    "painting": {
+      "aliases": ["painting", "picture", "lake", "boats", "boat", "canvas"],
+      "description": "An oil painting of a calm lake with four small boats, in a thick wooden frame.",
+      "reveals": ["boat_order"],
+      "details": "Along the bottom of the frame there are tiny scratches that look like writing, far too small to read with the bare eye."
+    },
+    "frame": {
+      "aliases": ["frame", "scratches", "tiny writing", "writing"],
+      "description": "Tiny scratches along the bottom of the painting frame. They look like writing, but they are far too small to read with the bare eye."
+    },
+    "drawer": {
+      "aliases": ["locked drawer", "drawer", "number wheels", "lock"],
+      "description_locked": "The desk drawer is locked with a lock that has four number wheels.",
+      "description_open": "The drawer is open."
+    },
+    "door": {
+      "aliases": ["door", "exit", "keypad", "way out"],
+      "description_locked": "A solid oak door, the only exit. It is locked and has a keypad that accepts a four-digit code.",
+      "description_open": "The door stands open."
+    },
+    "magnifying glass": {
+      "aliases": ["magnifying glass", "magnifier", "lens", "glass"],
+      "description": "A brass magnifying glass. It makes tiny writing readable.",
+      "collectable": true,
+      "found_in": "drawer"
+    }
+  },
+
+  "clues": {
+    "note_text": {
+      "text": "The handwritten note says: 'The boats on the lake know the order of my books.'",
+      "guard_terms": []
+    },
+    "plaque_year": {
+      "text": "The brass plaque says: 'Blackwood Library, founded 1856'.",
+      "guard_terms": ["1856"]
+    },
+    "book_numbers": {
+      "text": "Each of the four books has one handwritten number inside the cover: red = 7, green = 1, blue = 2, yellow = 4.",
+      "guard_terms": []
+    },
+    "boat_order": {
+      "text": "From left to right the boats are blue, red, yellow and green.",
+      "guard_terms": []
+    },
+    "hidden_writing": {
+      "text": "Through the magnifying glass the tiny writing reads: 'To leave, read the year of this library's birth from its end to its beginning.'",
+      "guard_terms": ["end to its beginning", "from its end"]
+    }
+  },
+
+  "locks": {
+    "drawer": {"code": "2741", "puzzle": "drawer_opened"},
+    "door":   {"code": "6581", "puzzle": "door_opened"}
+  },
+
+  "puzzles": {
+    "drawer_opened":  "1. Open the drawer",
+    "writing_read":   "2. Read the hidden writing",
+    "door_opened":    "3. Unlock the door"
+  },
+
+  "hints": {
+    "books":      "The bookshelf hides more than dust. Take a closer look at the books that stick out.",
+    "painting":   "The painting on the wall may matter more than it seems. Look at it carefully.",
+    "desk":       "Have you looked at everything on the desk?",
+    "combine":    "The note says the boats know the order of the books. Read the book numbers in the order of the boat colours.",
+    "take_glass": "The drawer is open. Something inside it could be useful.",
+    "use_glass":  "Something you are carrying could help you read very small writing.",
+    "plaque":     "The hidden writing talks about the library's birth. Is a date written somewhere in the room?",
+    "door":       "You have everything you need. Follow the hidden writing exactly and try the door keypad."
+  }
+}
