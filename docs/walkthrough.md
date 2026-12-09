@@ -1,6 +1,6 @@
 # Walkthrough (spoilers)
 
-Use these messages to finish the game, for example when recording a demonstration.
+Use these messages to finish the game in Version 1 or Version 2, for example when recording a demonstration.
 
 | Step | Player message | What should happen |
 |---|---|---|
